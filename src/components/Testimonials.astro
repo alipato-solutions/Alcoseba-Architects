@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { images, practiceHighlights } from '../data/site';
+---
+
+<section class="section ground-surface voices" id="clients" aria-labelledby="voices-title">
+	<div class="wrap voices__grid">
+		<div class="voices__side">
+			<div class="sec-head">
+				<p class="label mono"><span>P</span> Practice</p>
+				<h2 class="h2" id="voices-title">Led by licensed Cebu architects, <em>hands-on on site.</em></h2>
+			</div>
+			<ul class="voices__list">
+				{
+					practiceHighlights.map((t) => (
+						<li class="voice">
+							<blockquote class="voice__quote">
+								<p>{t.quote}</p>
+							</blockquote>
+							<div class="voice__person">
+								<span class="voice__name">{t.name}</span>
+								<span class="voice__role">{t.role}</span>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="frame frame--photo voices__frame">
+			<Image
+				src={images.studioTeamOnsite}
+				alt="Ar. Niño Dominic A. Alcoseba and Dionnel Alcoseba of Alcoseba Architects on site during project supervision"
+				widths={[480, 720, 960]}
+				sizes="(max-width: 1023px) 100vw, 38vw"
+				data-source="facebook"
+				data-subject="architects on site"
+				style="object-position: 50% 22%"
+			/>
+		</div>
+	</div>
+</section>

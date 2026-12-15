@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { company, images } from '../data/site';
+
+interface Props {
+	full?: boolean;
+	class?: string;
+}
+const { full = false, class: className } = Astro.props;
+---
+
+{
+	full ? (
+		<span class:list={['logo-lockup', className]} aria-hidden="true">
+			<span class="logo logo--full">
+				<Image
+					src={images.alcosebaLogo}
+					alt=""
+					widths={[128, 256]}
+					sizes="64px"
+					class="logo__img"
+					loading="lazy"
+				/>
+				<span class="logo__wordmark">{company.name}</span>
+			</span>
+			<span class="logo-lockup__sub mono">/Banawa, Cebu City · UAP</span>
+		</span>
+	) : (
+		<span class:list={['logo', 'logo--mark', className]} aria-hidden="true">
+			<Image
+				src={images.alcosebaLogo}
+				alt=""
+				widths={[72, 144]}
+				sizes="36px"
+				class="logo__img"
+				loading="eager"
+			/>
+			<span class="logo__wordmark">{company.name}</span>
+		</span>
+	)
+}

@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { images } from '../data/site';
+
+const views = [
+	{ k: 'Exteriors', v: 'Facades, tropical louvers, massing, and site context' },
+	{ k: 'Interiors', v: 'Lighting, custom millwork, furniture, and atmosphere' },
+	{ k: 'Renovations', v: 'Clear spatial transformations approved before build' },
+];
+---
+
+<section class="section visualization" id="visualization" aria-labelledby="viz-title">
+	<div class="wrap viz">
+		<div class="viz__head">
+			<div>
+				<p class="label mono"><span>V</span> 3D perspectives</p>
+				<h2 class="h2" id="viz-title">3D perspectives of your space <em>before it is built.</em></h2>
+			</div>
+			<div class="viz__side">
+				<p class="viz__lead">
+					Preview materials, lighting, and layouts in full 3D — from nightlife lounges like The Sentral Cebu to private
+					homes and Siargao cafes — before construction starts.
+				</p>
+				<a class="link-arrow" href="#quote" data-package="3D Architectural Perspectives">
+					Request 3D perspectives <Icon name="arrow-right" />
+				</a>
+			</div>
+		</div>
+		<div class="frame frame--photo viz__frame">
+			<Image
+				src={images.vizSentralRender}
+				alt="3D architectural interior rendering of The Sentral Cebu renovation by Alcoseba Architects showing multi-level industrial seating, leather booths, and ambient lighting"
+				widths={[960, 1400, 1800]}
+				sizes="100vw"
+				data-source="facebook"
+				data-subject="3D interior architectural perspective"
+				style="object-position: 50% 50%"
+			/>
+		</div>
+		<dl class="viz__list">
+			{
+				views.map((r) => (
+					<div>
+						<dt class="mono">{r.k}</dt>
+						<dd>{r.v}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>

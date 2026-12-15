@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <rect width="256" height="256" rx="36" fill="#232221" />
+  <g fill="#d5bf99">
+    <!-- Left angled L-bar -->
+    <polygon points="84,48 138,48 130,80 107,80 93,144 64,144" />
+    <!-- Center angled bar + base foot -->
+    <polygon points="112,86 164,86 157,118 135,118 122,179 93,179" />
+    <polygon points="91,187 120,187 118,196 89,196" />
+    <!-- Accent vertical slash -->
+    <polygon points="169,86 177,86 170,118 162,118" />
+    <!-- Right angled bar + crossbar -->
+    <polygon points="183,86 212,86 190,196 161,196 169,158 135,158 142,126 175,126" />
+  </g>
+</svg>

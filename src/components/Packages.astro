@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { packages } from '../data/site';
+
+// Three fee tiers side by side on one screen. Residential Design & Build is featured on the green ground.
+const order = ['interior', 'residential', 'commercial'];
+const plans = order.map((id) => packages.find((p) => p.id === id)!);
+---
+
+<section class="section packages" id="packages" aria-labelledby="packages-title">
+	<div class="wrap plans-wrap">
+		<div class="sec-head sec-head--split">
+			<div>
+				<p class="label mono"><span>F</span> Fee guide</p>
+				<h2 class="h2" id="packages-title">Professional fees. <em>Three ways to begin.</em></h2>
+			</div>
+			<p class="sec-head__lead">
+				Standard percentage fee guide from our Company Profile. Every final proposal is tailored to your scope,
+				construction budget, and site conditions.
+			</p>
+		</div>
+
+		<div class="plans">
+			{
+				plans.map((p) => (
+					<article class:list={['plan', { 'plan--featured': p.id === 'residential' }]} aria-labelledby={`plan-${p.id}`}>
+						<a class="plan__media frame frame--photo" href="#quote" data-package={p.short} tabindex="-1" aria-hidden="true">
+							<Image
+								src={p.image}
+								alt=""
+								widths={[480, 720, 960]}
+								sizes="(max-width: 1023px) 100vw, 34vw"
+								data-source="facebook"
+								data-subject={p.short}
+								style="object-position: 50% 50%"
+							/>
+						</a>
+						<div class="plan__body">
+							<p class="plan__sheet mono">
+								{p.sheet} · {p.for}
+							</p>
+							<h3 class="plan__title" id={`plan-${p.id}`}>
+								{p.short}
+							</h3>
+							<p class="plan__price">
+								<span class="plan__from">{p.pricePrefix}</span> {p.price} <span class="plan__unit">{p.priceUnit}</span>
+							</p>
+							<ul class="plan__list">
+								{p.includes.map((t) => (
+									<li>{t}</li>
+								))}
+							</ul>
+							{p.addons.length > 0 && (
+								<p class="plan__addons">
+									<span class="mono">Options</span> {p.addons.join(' · ')}
+								</p>
+							)}
+							<a class="link-arrow plan__cta" href="#quote" data-package={p.short}>
+								Inquire about this scope <Icon name="arrow-right" />
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

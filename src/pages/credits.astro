@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import credits from '../data/credits.json';
+import { company } from '../data/site';
+---
+
+<Layout
+	title={`Project credits · ${company.name}`}
+	description={`Project archive and photography credits for ${company.name}, sourced from the official Facebook page.`}
+>
+	<section class="section credits" aria-labelledby="credits-title">
+		<div class="wrap">
+			<p class="label mono"><span>C</span> Archive &amp; Credits</p>
+			<h1 class="h2" id="credits-title">Project photography and rendering credits.</h1>
+			<p class="credits__lead">
+				All architectural photographs, 3D perspectives, layouts, and studio details shown on this site are works of{' '}
+				{company.name} ({company.principal}, {company.address}), published on the official{' '}
+				<a class="u-link" href={company.facebook} target="_blank" rel="noopener noreferrer">
+					Alcoseba Architects Facebook page
+				</a>
+				, including collaborations credited below.
+			</p>
+			<ul class="credits__list">
+				{
+					credits.map((c) => (
+						<li>
+							<span class="credits__what">{c.project}</span>
+							<span>
+								<a class="u-link" href={c.source} target="_blank" rel="noopener noreferrer">
+									{c.credit}
+								</a>
+							</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</Layout>
